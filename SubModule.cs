@@ -5,6 +5,7 @@ using SkillMasteryRedux.Behaviors;
 using SkillMasteryRedux.Compat;
 using SkillMasteryRedux.Core;
 using SkillMasteryRedux.Diagnostics;
+using SkillMasteryRedux.Models;
 using SkillMasteryRedux.UI;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
@@ -92,7 +93,34 @@ public class SubModule : MBSubModuleBase
         base.OnGameStart(game, gameStarterObject);
         ModSettings.Reload();
         MasteryRules.ResetCache();
-        if (gameStarterObject is CampaignGameStarter campaignStarter) campaignStarter.AddBehavior(new MasteryBehavior());
+        if (gameStarterObject is not CampaignGameStarter campaignStarter) return;
+        campaignStarter.AddBehavior(new MasteryBehavior());
+        // Every module's InitializeGameStarter has added its models by now, so each wrapper wraps the model that is live
+        // (vanilla, War Sails or another mod's), whatever the load order.
+        AddWrapper(campaignStarter, new SmrPartyMoraleModel());
+        AddWrapper(campaignStarter, new SmrPartyHealingModel());
+        AddWrapper(campaignStarter, new SmrGenericXpModel());
+        AddWrapper(campaignStarter, new SmrClanTierModel());
+        AddWrapper(campaignStarter, new SmrCharacterStatsModel());
+        AddWrapper(campaignStarter, new SmrCharacterDevelopmentModel());
+        AddWrapper(campaignStarter, new SmrBattleRewardModel());
+        AddWrapper(campaignStarter, new SmrPartySizeLimitModel());
+        AddWrapper(campaignStarter, new SmrCombatSimulationModel());
+        AddWrapper(campaignStarter, new SmrClanFinanceModel());
+        AddWrapper(campaignStarter, new SmrAgentStatCalculateModel());
+        AddWrapper(campaignStarter, new SmrAgentApplyDamageModel());
+    }
+
+    private static void AddWrapper<T>(CampaignGameStarter starter, MBGameModel<T> wrapper) where T : GameModel
+    {
+        T? wrapped = starter.GetModel<T>();
+        if (wrapped == null)
+        {
+            SmrLog.Warn($"No {typeof(T).Name} to wrap; {wrapper.GetType().Name} not added.");
+            return;
+        }
+        starter.AddModel(wrapper);
+        SmrLog.Debug($"{wrapper.GetType().Name} wraps {wrapped.GetType().FullName}.");
     }
 
     public override void OnGameEnd(Game game)
