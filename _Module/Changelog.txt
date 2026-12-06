@@ -1,4 +1,8 @@
-﻿SMR v1.5.7.1 :
+﻿SMR v1.5.7.2 :
+
+- Better compatibility with other mods that change the same game rules (for example War Sails): the attribute bonuses and the minimum learning rate are now added on top of those mods' changes instead of being lost. Load Skill Mastery Redux after mods that replace these rules without keeping other mods' changes.
+
+SMR v1.5.7.1 :
 
 - Added attribute bonuses, based on the Better Attributes mod by Shadow32055: every attribute point now gives bonuses, sorted by attribute in the same order as the character screen.
 	- Vigor: Melee Damage, Draw Speed, Crush Through Power, Slice Through Chance. Control: Ranged Damage, Accuracy, Reload Speed, Weapon Handling. Endurance: Max Hit Points, Stagger Resistance, Aim Stability, Movement Speed, Smithing Stamina. Cunning: Simulation Advantage, Renown from Victories, Morale from Victories. Social: Persuasion Chance, Party Morale, Party Size, Party Wages, Companion Limit. Intelligence: Clan Income, Influence from Victories, Experience Gain, Party Leader Experience from Roles, Hero Healing Rate.

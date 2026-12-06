@@ -32,12 +32,15 @@ apply: always
 
 ## Multi-version (1.5.7, 1.4.8, 1.4.7)
 - 1.4.7 / 1.4.8 behavior is the reference. 1.5.7 adaptations live only in `#else` of `#if LOWER_THAN_1_5` and must behave the same.
-- `#if LOWER_THAN_1_5` blocks: `UI\HeroSelectorMarkerPrefab.cs` (XPath), `Patches\DefaultCombatSimulationModelPatch.cs` and
-  `Patches\DefaultPartySizeLimitModelPatch.cs` (patch argument types).
-- Not checked by the compiler, re-verify on every new game version: string-named patch targets and members in `Patches\` and `UI\`
+- `#if LOWER_THAN_1_5` blocks: `UI\HeroSelectorMarkerPrefab.cs` (XPath); model members that differ per version in
+  `Models\SmrCombatSimulationModel.cs`, `Models\SmrPartySizeLimitModel.cs`, `Models\SmrPartyHealingModel.cs` and
+  `Models\SmrAgentApplyDamageModel.cs`.
+- Game-model wrappers: `Models\Smr<Kind>Model.cs : <Kind>Model`, every abstract and virtual member forwards to `BaseModel`,
+  registered in `SubModule.OnGameStart` (campaign only). On a new game version, re-check each abstract model for new virtual members.
+- Not checked by the compiler, re-verify on every new game version: string-named patch targets and members in `Patches\`, `Models\` and `UI\`
   (`RefreshCharacterSelector`, `OnLateUpdate`, `RefreshNumOfUnopenedPerks`, `GetXPositionOfLevelOnBar`, `_onChange`, `_currentState`,
   `_getIsPerkSelected`, `_tooltipProperties`, `_dataSource`, `ComputeBlowMagnitude`, `GetBonusSuccessChance`,
-  `CalculateClanIncomeInternal`, `CharacterAttributeItemVM._hero`, the property names in `UI\HeroSelectorItemVM.cs` and
+  `AgentStatCalculateModel._AILevelMultiplier`, `CharacterAttributeItemVM._hero`, the property names in `UI\HeroSelectorItemVM.cs` and
   `UI\PerkVMContext.cs`, `str_required_level_perk`), the prefab XPaths, widget and brush names in `UI\*Prefab.cs`, and the
   Better Attributes type names in `Compat\BetterAttributesCompat.cs`.
 
