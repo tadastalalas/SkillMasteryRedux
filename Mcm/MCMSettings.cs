@@ -3,10 +3,11 @@ using MCM.Abstractions.Attributes.v2;
 using MCM.Abstractions.Base.Global;
 using MCM.Common;
 using SkillMasteryRedux.Core;
+using SkillMasteryRedux.Data;
 
-namespace SkillMasteryRedux.Data;
+namespace SkillMasteryRedux.Mcm;
 
-// Used only when MCM is loaded. The only file that may use MCM types.
+// Compiled into SkillMasteryRedux.MCM.dll (Mcm.targets), which is loaded only when MCM is active. MCM types belong only in this folder.
 internal sealed class MCMSettings : AttributeGlobalSettings<MCMSettings>
 {
     // Released Id, folder and format: changing them resets every player's saved settings.

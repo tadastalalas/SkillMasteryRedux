@@ -1,7 +1,5 @@
 using System;
 using System.IO;
-using System.Reflection;
-using System.Runtime.CompilerServices;
 using System.Text;
 using System.Xml;
 using System.Xml.Linq;
@@ -14,64 +12,62 @@ namespace SkillMasteryRedux.Core;
 // The only place mod code reads settings from. MCM loaded -> MCM. MCM not loaded -> ModConfiguration.xml.
 internal static class ModSettings
 {
-    private const string McmAssemblyName = "MCMv5";
-
     // Default values for MCM reads while MCM has no settings instance.
     private static readonly ModConfiguration Defaults = new();
 
     private static ModConfiguration _xml = new();
     private static XmlSerializer? _serializer;
-    private static bool _useMcm;
+    private static McmBridge? _mcm;
 
-    internal static bool ShowMessages => _useMcm ? McmShowMessages() : _xml.GlobalSettings.ShowMessages;
+    internal static bool ShowMessages => _mcm != null ? _mcm.ShowMessages() : _xml.GlobalSettings.ShowMessages;
 
-    internal static bool DisableSafeguards => _useMcm ? McmDisableSafeguards() : _xml.GlobalSettings.DisableSafeguards;
+    internal static bool DisableSafeguards => _mcm != null ? _mcm.DisableSafeguards() : _xml.GlobalSettings.DisableSafeguards;
 
-    internal static bool ShowSkillLimit => _useMcm ? McmShowSkillLimit() : _xml.GlobalSettings.ShowSkillLimit;
+    internal static bool ShowSkillLimit => _mcm != null ? _mcm.ShowSkillLimit() : _xml.GlobalSettings.ShowSkillLimit;
 
-    internal static bool ShowHeroListMarkers => _useMcm ? McmShowHeroListMarkers() : _xml.GlobalSettings.ShowHeroListMarkers;
+    internal static bool ShowHeroListMarkers => _mcm != null ? _mcm.ShowHeroListMarkers() : _xml.GlobalSettings.ShowHeroListMarkers;
 
-    internal static int PlayerMasteryLevelOffset => _useMcm ? McmPlayerMasteryLevelOffset() : _xml.PlayerSettings.PlayerMasteryLevelOffset;
+    internal static int PlayerMasteryLevelOffset => _mcm != null ? _mcm.PlayerMasteryLevelOffset() : _xml.PlayerSettings.PlayerMasteryLevelOffset;
 
-    internal static int PlayerMasteryStartingLevelOffset => _useMcm ? McmPlayerMasteryStartingLevelOffset() : _xml.PlayerSettings.PlayerMasteryStartingLevelOffset;
+    internal static int PlayerMasteryStartingLevelOffset => _mcm != null ? _mcm.PlayerMasteryStartingLevelOffset() : _xml.PlayerSettings.PlayerMasteryStartingLevelOffset;
 
-    internal static bool AutoAssignPlayer => _useMcm ? McmAutoAssignPlayer() : _xml.PlayerSettings.AutoAssignPlayer;
+    internal static bool AutoAssignPlayer => _mcm != null ? _mcm.AutoAssignPlayer() : _xml.PlayerSettings.AutoAssignPlayer;
 
-    internal static bool AllowCompanions => _useMcm ? McmAllowCompanions() : _xml.CompanionSettings.AllowCompanions;
+    internal static bool AllowCompanions => _mcm != null ? _mcm.AllowCompanions() : _xml.CompanionSettings.AllowCompanions;
 
-    internal static int CompanionMasteryLevelOffset => _useMcm ? McmCompanionMasteryLevelOffset() : _xml.CompanionSettings.CompanionMasteryLevelOffset;
+    internal static int CompanionMasteryLevelOffset => _mcm != null ? _mcm.CompanionMasteryLevelOffset() : _xml.CompanionSettings.CompanionMasteryLevelOffset;
 
-    internal static int CompanionMasteryStartingLevelOffset => _useMcm ? McmCompanionMasteryStartingLevelOffset() : _xml.CompanionSettings.CompanionMasteryStartingLevelOffset;
+    internal static int CompanionMasteryStartingLevelOffset => _mcm != null ? _mcm.CompanionMasteryStartingLevelOffset() : _xml.CompanionSettings.CompanionMasteryStartingLevelOffset;
 
-    internal static bool AutoAssignCompanions => _useMcm ? McmAutoAssignCompanions() : _xml.CompanionSettings.AutoAssignCompanions;
+    internal static bool AutoAssignCompanions => _mcm != null ? _mcm.AutoAssignCompanions() : _xml.CompanionSettings.AutoAssignCompanions;
 
-    internal static bool AllowAILords => _useMcm ? McmAllowAILords() : _xml.AILordSettings.AllowAILords;
+    internal static bool AllowAILords => _mcm != null ? _mcm.AllowAILords() : _xml.AILordSettings.AllowAILords;
 
-    internal static float MinimumLearningRate => _useMcm ? McmMinimumLearningRate() : _xml.LearningSettings.MinimumLearningRate;
+    internal static float MinimumLearningRate => _mcm != null ? _mcm.MinimumLearningRate() : _xml.LearningSettings.MinimumLearningRate;
 
-    internal static bool AttributeBonusesEnabled => _useMcm ? McmAttributeBonusesEnabled() : _xml.AttributeBonusSettings.EnableAttributeBonuses;
+    internal static bool AttributeBonusesEnabled => _mcm != null ? _mcm.AttributeBonusesEnabled() : _xml.AttributeBonusSettings.EnableAttributeBonuses;
 
-    internal static bool OverwriteBetterAttributes => _useMcm ? McmOverwriteBetterAttributes() : _xml.AttributeBonusSettings.OverwriteBetterAttributes;
+    internal static bool OverwriteBetterAttributes => _mcm != null ? _mcm.OverwriteBetterAttributes() : _xml.AttributeBonusSettings.OverwriteBetterAttributes;
 
-    internal static bool ShowOnlyBonusesInAttributeTooltip => _useMcm ? McmShowOnlyBonusesInAttributeTooltip() : _xml.AttributeBonusSettings.CharacterScreen.ShowOnlyBonusesInAttributeTooltip;
+    internal static bool ShowOnlyBonusesInAttributeTooltip => _mcm != null ? _mcm.ShowOnlyBonusesInAttributeTooltip() : _xml.AttributeBonusSettings.CharacterScreen.ShowOnlyBonusesInAttributeTooltip;
 
-    internal static BonusSetting Bonus(AttributeBonus bonus) => _useMcm ? McmBonus(bonus) : _xml.AttributeBonusSettings.GetBonus(bonus);
+    internal static BonusSetting Bonus(AttributeBonus bonus) => _mcm != null ? _mcm.Bonus(bonus) ?? Defaults.AttributeBonusSettings.GetBonus(bonus) : _xml.AttributeBonusSettings.GetBonus(bonus);
 
-    internal static bool LoggingEnabled => _useMcm ? McmLoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
+    internal static bool LoggingEnabled => _mcm != null ? _mcm.LoggingEnabled() : _xml.TechnicalSettings.LoggingEnabled;
 
     private static XmlSerializer Serializer => _serializer ??= new XmlSerializer(typeof(ModConfiguration));
 
     // Called on every campaign start.
     internal static void Reload()
     {
-        _useMcm = false;
+        _mcm = null;
         _xml = new ModConfiguration();
 
-        if (IsMcmLoaded())
+        if (McmBridge.Current is { } mcm)
         {
-            if (McmHasSettings())
+            if (mcm.HasSettings())
             {
-                _useMcm = true;
+                _mcm = mcm;
                 return;
             }
 
@@ -80,76 +76,6 @@ internal static class ModSettings
 
         _xml = LoadFromFile();
     }
-
-    private static bool IsMcmLoaded()
-    {
-        Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
-        for (int i = 0; i < assemblies.Length; i++)
-        {
-            if (assemblies[i].GetName().Name == McmAssemblyName) return true;
-        }
-
-        return false;
-    }
-
-    // Every method that touches MCMSettings must be NoInlining and may only be called when MCM is loaded.
-    // Otherwise the game tries to load MCM's classes and crashes when MCM is not installed.
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmHasSettings() => MCMSettings.Instance != null;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowMessages() => MCMSettings.Instance?.ShowMessages ?? ModConfiguration.ShowMessagesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmDisableSafeguards() => MCMSettings.Instance?.DisableSafeguards ?? ModConfiguration.DisableSafeguardsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowSkillLimit() => MCMSettings.Instance?.ShowSkillLimit ?? ModConfiguration.ShowSkillLimitDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowHeroListMarkers() => MCMSettings.Instance?.ShowHeroListMarkers ?? ModConfiguration.ShowHeroListMarkersDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmPlayerMasteryLevelOffset() => MCMSettings.Instance?.PlayerMasteryLevelOffset ?? ModConfiguration.MasteryLevelOffsetDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmPlayerMasteryStartingLevelOffset() => MCMSettings.Instance?.PlayerMasteryStartingLevelOffset ?? ModConfiguration.MasteryStartingLevelOffsetDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAutoAssignPlayer() => MCMSettings.Instance?.AutoAssignPlayer ?? ModConfiguration.AutoAssignPlayerDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAllowCompanions() => MCMSettings.Instance?.AllowCompanions ?? ModConfiguration.AllowCompanionsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmCompanionMasteryLevelOffset() => MCMSettings.Instance?.CompanionMasteryLevelOffset ?? ModConfiguration.MasteryLevelOffsetDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static int McmCompanionMasteryStartingLevelOffset() => MCMSettings.Instance?.CompanionMasteryStartingLevelOffset ?? ModConfiguration.MasteryStartingLevelOffsetDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAutoAssignCompanions() => MCMSettings.Instance?.AutoAssignCompanions ?? ModConfiguration.AutoAssignCompanionsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAllowAILords() => MCMSettings.Instance?.AllowAILords ?? ModConfiguration.AllowAILordsDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static float McmMinimumLearningRate() => MCMSettings.Instance?.MinimumLearningRate ?? ModConfiguration.MinimumLearningRateDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmAttributeBonusesEnabled() => MCMSettings.Instance?.EnableAttributeBonuses ?? ModConfiguration.EnableAttributeBonusesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmOverwriteBetterAttributes() => MCMSettings.Instance?.OverwriteBetterAttributes ?? ModConfiguration.OverwriteBetterAttributesDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmShowOnlyBonusesInAttributeTooltip() => MCMSettings.Instance?.ShowOnlyBonusesInAttributeTooltip ?? ModConfiguration.ShowOnlyBonusesInAttributeTooltipDefault;
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static BonusSetting McmBonus(AttributeBonus bonus) => MCMSettings.Instance?.GetBonus(bonus) ?? Defaults.AttributeBonusSettings.GetBonus(bonus);
-
-    [MethodImpl(MethodImplOptions.NoInlining)]
-    private static bool McmLoggingEnabled() => MCMSettings.Instance?.LoggingEnabled ?? ModConfiguration.LoggingEnabledDefault;
 
     private static ModConfiguration LoadFromFile()
     {

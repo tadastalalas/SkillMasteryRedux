@@ -30,6 +30,7 @@ public class SubModule : MBSubModuleBase
     protected override void OnSubModuleLoad()
     {
         base.OnSubModuleLoad();
+        McmBridge.Load();
         AppDomain.CurrentDomain.FirstChanceException += ReportStaticInitializerFailure;
         try
         {

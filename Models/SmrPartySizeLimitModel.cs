@@ -14,15 +14,9 @@ internal class SmrPartySizeLimitModel : PartySizeLimitModel
 {
     public override int MinimumNumberOfVillagersAtVillagerParty => BaseModel.MinimumNumberOfVillagersAtVillagerParty;
 
-#if LOWER_THAN_1_5
-    public override ExplainedNumber GetPartyMemberSizeLimit(PartyBase party, bool includeDescriptions = false)
-    {
-        ExplainedNumber result = BaseModel.GetPartyMemberSizeLimit(party, includeDescriptions);
-#else
     public override ExplainedNumber GetPartyMemberSizeLimit(PartyBase party, bool isCurrentlyAtSea, bool includeDescriptions = false)
     {
         ExplainedNumber result = BaseModel.GetPartyMemberSizeLimit(party, isCurrentlyAtSea, includeDescriptions);
-#endif
         AttributeBonusRules.AddFactor(ref result, AttributeBonus.PartySize, party?.LeaderHero);
         return result;
     }

@@ -7,7 +7,7 @@ using TaleWorlds.MountAndBlade;
 namespace SkillMasteryRedux.Patches;
 
 // SMR-FEATURE: Melee Damage (Vigor) and Ranged Damage (Control) attribute bonuses | gate: setting:MeleeDamage / setting:RangedDamage | Postfix: scale the blow before armor like vanilla's weapon damage multiplier does, then keep vanilla's magnitude cap
-// String target: private method, same signature in 1.4.7, 1.4.8 and 1.5.7 (re-verify in dnSpy on game updates).
+// String target: private method (re-verify in dnSpy on game updates).
 [HarmonyPatch(typeof(MissionCombatMechanicsHelper), "ComputeBlowMagnitude",
     new[] { typeof(AttackCollisionData), typeof(AttackInformation), typeof(float), typeof(bool), typeof(bool), typeof(Vec2), typeof(Vec2), typeof(float), typeof(float), typeof(float), typeof(int) },
     new[] { ArgumentType.Ref, ArgumentType.Ref, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Normal, ArgumentType.Out, ArgumentType.Out, ArgumentType.Out, ArgumentType.Out })]

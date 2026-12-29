@@ -25,7 +25,7 @@ internal static class CharacterAttributeItemVMCtorPatch
 
 // SMR-FEATURE: Attribute tooltip lists the attribute's bonuses at its current value | gate: setting:EnableAttributeBonuses | Postfix: RefreshValues called again later rewrites vanilla's increase hint; add the list again
 // Not an attribute patch: RefreshValues reads the static field CampaignUIHelper.SkillObjectComparerInstance, and CampaignUIHelper is
-// beforefieldinit (1.4.7, 1.4.8, 1.5.7). Patching it at module load compiles that read before any game exists, which can run
+// beforefieldinit. Patching it at module load compiles that read before any game exists, which can run
 // CampaignUIHelper's static initializer too early and break the class for the session (crash on save load in GetDenarTooltip).
 // Applied once from the constructor postfix, after vanilla RefreshValues has run.
 internal static class CharacterAttributeItemVMRefreshValuesPatch

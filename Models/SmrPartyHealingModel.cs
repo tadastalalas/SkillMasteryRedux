@@ -29,11 +29,6 @@ internal class SmrPartyHealingModel : PartyHealingModel
         return result;
     }
 
-#if LOWER_THAN_1_5
-    public override int GetHeroesEffectedHealingAmount(Hero hero, float healingRate) =>
-        BaseModel.GetHeroesEffectedHealingAmount(hero, healingRate);
-#endif
-
     public override float GetSiegeBombardmentHitSurgeryChance(PartyBase party) =>
         BaseModel.GetSiegeBombardmentHitSurgeryChance(party);
 

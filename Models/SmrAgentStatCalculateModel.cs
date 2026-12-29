@@ -26,7 +26,7 @@ internal class SmrAgentStatCalculateModel : AgentStatCalculateModel
 
     // Tournaments set the AI level multiplier on the live model (this wrapper) through non-virtual SetAILevelMultiplier, but the
     // base model reads its own private copy; hand ours down before each call that reads it.
-    // String target: private field, same in 1.4.7, 1.4.8 and 1.5.7 (re-verify in dnSpy on game updates).
+    // String target: private field (re-verify in dnSpy on game updates).
     private static readonly AccessTools.FieldRef<AgentStatCalculateModel, float>? AILevelMultiplier = CreateAILevelMultiplierRef();
 
     public override void InitializeAgentStats(Agent agent, Equipment spawnEquipment, AgentDrivenProperties agentDrivenProperties, AgentBuildData agentBuildData)

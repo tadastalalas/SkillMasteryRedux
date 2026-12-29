@@ -1,0 +1,22 @@
+Skill Mastery Redux
+
+The idea and the original code are by DaveYognaut01:
+Skill Mastery, https://www.nexusmods.com/mountandblade2bannerlord/mods/8280
+The attribute bonuses are based on the code by Shadow32055:
+Better Attributes, https://www.nexusmods.com/mountandblade2bannerlord/mods/3434
+Merged, updated and changed by TadasTheLithuanian.
+
+The parts from Skill Mastery keep the permissions of the original mod, as they are on its page (as of 2026-12-29):
+- You can upload the file to other sites, but you must credit DaveYognaut01 as the creator.
+- You may modify the files and release bug fixes or improvements, if you credit DaveYognaut01 as the original creator.
+- You may convert the file to work with other games, if you credit DaveYognaut01 as the creator.
+- You may use the assets without permission, if you credit DaveYognaut01, also in mods that earn Donation Points.
+- You may not use the assets in mods or files that are sold, on Steam Workshop or other platforms.
+- You must ask DaveYognaut01 before you use the files for forks or parallel versions, modify them with generative AI, or use them to train AI models.
+
+The attribute bonuses keep the license of Better Attributes, the GNU Affero General Public License v3.0 (AGPL-3.0):
+- You may use, change and share this code, if you credit Shadow32055, keep the same license and make your source code public.
+- Shadow32055 asks for a message before you release anything very similar.
+- Full license text: LICENSE-BetterAttributes-AGPL-3.0.txt in the mod folder, or https://www.gnu.org/licenses/agpl-3.0.txt
+- Original source code: https://github.com/Shadow32055/Bannerlord.BetterAttributes
+- Source code of this mod: https://github.com/tadastalalas/SkillMasteryRedux

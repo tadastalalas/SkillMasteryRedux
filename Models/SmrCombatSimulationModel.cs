@@ -6,24 +6,15 @@ using TaleWorlds.CampaignSystem.Naval;
 using TaleWorlds.CampaignSystem.Party;
 using TaleWorlds.CampaignSystem.Settlements;
 using TaleWorlds.Core;
-#if LOWER_THAN_1_5
-using TaleWorlds.Library;
-#endif
 
 namespace SkillMasteryRedux.Models;
 
 // SMR-FEATURE: Simulation Advantage (Cunning) attribute bonus | gate: setting:SimulationAdvantage | Wrapper: every simulated troop hit of the party from the active model is scaled by its leader's Cunning, like a party-wide perk
 internal class SmrCombatSimulationModel : CombatSimulationModel
 {
-#if LOWER_THAN_1_5
-    public override ExplainedNumber SimulateHit(CharacterObject strikerTroop, CharacterObject struckTroop, PartyBase strikerParty, PartyBase struckParty, float strikerAdvantage, MapEvent battle, float strikerSideMorale, float struckSideMorale)
-    {
-        ExplainedNumber result = BaseModel.SimulateHit(strikerTroop, struckTroop, strikerParty, struckParty, strikerAdvantage, battle, strikerSideMorale, struckSideMorale);
-#else
     public override ExplainedNumber SimulateHit(CharacterObject strikerTroop, CharacterObject struckTroop, PartyBase strikerParty, PartyBase struckParty, float strikerAdvantage, MapEvent battle, BattleEnvironment battleEnvironment, float strikerSideMorale, float struckSideMorale)
     {
         ExplainedNumber result = BaseModel.SimulateHit(strikerTroop, struckTroop, strikerParty, struckParty, strikerAdvantage, battle, battleEnvironment, strikerSideMorale, struckSideMorale);
-#endif
         float value = AttributeBonusRules.Value(AttributeBonus.SimulationAdvantage, strikerParty?.LeaderHero);
         if (value > 0f) result.AddFactor(value);
         return result;
@@ -62,14 +53,9 @@ internal class SmrCombatSimulationModel : CombatSimulationModel
     public override int GetParticipatingTroopCount(MapEventSide mapEventSide) =>
         BaseModel.GetParticipatingTroopCount(mapEventSide);
 
-#if LOWER_THAN_1_5
-    public override MBList<(Ship, MapEventParty)> GetSimulationShips(MapEvent mapEvent, MBList<MapEventParty> battleParties) =>
-        BaseModel.GetSimulationShips(mapEvent, battleParties);
-#else
     public override float GetShipCombatImportance(Ship ship) =>
         BaseModel.GetShipCombatImportance(ship);
 
     public override float GetShipCombatScore(Ship ship) =>
         BaseModel.GetShipCombatScore(ship);
-#endif
 }
