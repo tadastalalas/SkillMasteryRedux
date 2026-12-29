@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="모든 영웅" />
 		<string id="SMR_TLYJ7wW" text="캐릭터 화면" />
 		<string id="SMR_92o3MNh" text="속성 툴팁에 보너스만 표시" />
-		<string id="SMR_acNspfT" text="캐릭터 화면의 속성 툴팁에 선택한 영웅의 해당 속성 보너스가 나열됩니다. 활성화하면 이 목록이 포인트 추가에 관한 게임 설명을 대체하므로 긴 목록도 들어갑니다. 비활성화하면 게임 설명이 목록 뒤에 이어집니다. [기본값: 활성화]" />
+		<string id="SMR_acNspfT" text="캐릭터 화면의 속성 툴팁에 선택한 영웅의 해당 속성 보너스가 나열됩니다. 활성화하면 이 목록이 포인트 추가에 관한 게임 설명을 대체하므로 긴 목록도 들어갑니다. 비활성화하면 게임 설명이 목록 뒤에 이어집니다. [기본값: 비활성화]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="근접 피해" />

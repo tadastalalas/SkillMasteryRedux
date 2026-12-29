@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="Wszyscy bohaterowie" />
 		<string id="SMR_TLYJ7wW" text="Ekran postaci" />
 		<string id="SMR_92o3MNh" text="Pokazuj tylko premie w podpowiedzi atrybutu" />
-		<string id="SMR_acNspfT" text="Podpowiedź atrybutu na ekranie postaci wymienia premie tego atrybutu dla wybranego bohatera. Gdy włączone, lista zastępuje tekst gry o dodawaniu punktów, dzięki czemu mieszczą się długie listy. Gdy wyłączone, tekst gry wyświetla się pod listą. [Domyślnie: włączone]" />
+		<string id="SMR_acNspfT" text="Podpowiedź atrybutu na ekranie postaci wymienia premie tego atrybutu dla wybranego bohatera. Gdy włączone, lista zastępuje tekst gry o dodawaniu punktów, dzięki czemu mieszczą się długie listy. Gdy wyłączone, tekst gry wyświetla się pod listą. [Domyślnie: wyłączone]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="Obrażenia w walce wręcz" />

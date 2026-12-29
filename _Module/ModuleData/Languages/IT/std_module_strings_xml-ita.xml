@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="Tutti gli eroi" />
 		<string id="SMR_TLYJ7wW" text="Schermata del personaggio" />
 		<string id="SMR_92o3MNh" text="Mostra solo i bonus nel suggerimento dell'attributo" />
-		<string id="SMR_acNspfT" text="Il suggerimento dell'attributo nella schermata del personaggio elenca i bonus di quell'attributo per l'eroe selezionato. Se attivato, l'elenco sostituisce il testo del gioco sull'aggiunta dei punti, così anche gli elenchi lunghi ci stanno. Se disattivato, il testo del gioco segue l'elenco. [Predefinito: attivato]" />
+		<string id="SMR_acNspfT" text="Il suggerimento dell'attributo nella schermata del personaggio elenca i bonus di quell'attributo per l'eroe selezionato. Se attivato, l'elenco sostituisce il testo del gioco sull'aggiunta dei punti, così anche gli elenchi lunghi ci stanno. Se disattivato, il testo del gioco segue l'elenco. [Predefinito: disattivato]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="Danno in mischia" />

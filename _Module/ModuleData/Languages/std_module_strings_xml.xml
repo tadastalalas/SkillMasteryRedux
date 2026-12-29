@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="All Heroes" />
 		<string id="SMR_TLYJ7wW" text="Character Screen" />
 		<string id="SMR_92o3MNh" text="Show Only Bonuses in Attribute Tooltip" />
-		<string id="SMR_acNspfT" text="The attribute tooltip in the character screen lists that attribute's bonuses for the selected hero. If enabled, the list replaces the game's text about adding points, so long lists fit. If disabled, the game's text follows the list. [Default: enabled]" />
+		<string id="SMR_acNspfT" text="The attribute tooltip in the character screen lists that attribute's bonuses for the selected hero. If enabled, the list replaces the game's text about adding points, so long lists fit. If disabled, the game's text follows the list. [Default: disabled]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="Melee Damage" />

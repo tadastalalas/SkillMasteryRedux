@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="所有英雄" />
 		<string id="SMR_TLYJ7wW" text="角色介面" />
 		<string id="SMR_92o3MNh" text="属性提示中仅显示加成" />
-		<string id="SMR_acNspfT" text="角色介面中的属性提示会列出所选英雄该属性的加成。启用后，该列表会替换游戏中关于加点的说明文字，以便容纳较长的列表。停用后，游戏的说明文字会显示在列表之后。[ 预设：启用 ]" />
+		<string id="SMR_acNspfT" text="角色介面中的属性提示会列出所选英雄该属性的加成。启用后，该列表会替换游戏中关于加点的说明文字，以便容纳较长的列表。停用后，游戏的说明文字会显示在列表之后。[ 预设：停用 ]" />
 		<string id="SMR_misH9Rh" text="{BONUS}：{VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="近战伤害" />

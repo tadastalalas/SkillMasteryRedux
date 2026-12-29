@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="Tous les héros" />
 		<string id="SMR_TLYJ7wW" text="Écran de personnage" />
 		<string id="SMR_92o3MNh" text="Afficher uniquement les bonus dans l'infobulle d'attribut" />
-		<string id="SMR_acNspfT" text="L'infobulle d'attribut de l'écran de personnage liste les bonus de cet attribut pour le héros sélectionné. Si activé, la liste remplace le texte du jeu sur l'ajout de points, pour que les longues listes tiennent. Si désactivé, le texte du jeu suit la liste. [Par défaut : activé]" />
+		<string id="SMR_acNspfT" text="L'infobulle d'attribut de l'écran de personnage liste les bonus de cet attribut pour le héros sélectionné. Si activé, la liste remplace le texte du jeu sur l'ajout de points, pour que les longues listes tiennent. Si désactivé, le texte du jeu suit la liste. [Par défaut : désactivé]" />
 		<string id="SMR_misH9Rh" text="{BONUS} : {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER} %" />
 		<string id="SMR_nzDLhjM" text="Dégâts en mêlée" />

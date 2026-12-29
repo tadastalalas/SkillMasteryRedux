@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="所有英雄" />
 		<string id="SMR_TLYJ7wW" text="角色介面" />
 		<string id="SMR_92o3MNh" text="屬性提示中僅顯示加成" />
-		<string id="SMR_acNspfT" text="角色介面中的屬性提示會列出所選英雄該屬性的加成。啟用後，此列表會取代遊戲關於分配點數的說明文字，讓較長的列表也能完整顯示。停用後，遊戲的說明文字會接在列表之後。[ 預設：啟用 ]" />
+		<string id="SMR_acNspfT" text="角色介面中的屬性提示會列出所選英雄該屬性的加成。啟用後，此列表會取代遊戲關於分配點數的說明文字，讓較長的列表也能完整顯示。停用後，遊戲的說明文字會接在列表之後。[ 預設：停用 ]" />
 		<string id="SMR_misH9Rh" text="{BONUS}：{VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="近戰傷害" />

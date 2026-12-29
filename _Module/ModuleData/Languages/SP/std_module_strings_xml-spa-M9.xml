@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="Todos los héroes" />
 		<string id="SMR_TLYJ7wW" text="Pantalla de personaje" />
 		<string id="SMR_92o3MNh" text="Mostrar solo bonificaciones en la descripción emergente del atributo" />
-		<string id="SMR_acNspfT" text="La descripción emergente del atributo en la pantalla de personaje muestra las bonificaciones de ese atributo para el héroe seleccionado. Si está activado, la lista reemplaza el texto del juego sobre añadir puntos, para que quepan las listas largas. Si está desactivado, el texto del juego aparece después de la lista. [Predeterminado: activado]" />
+		<string id="SMR_acNspfT" text="La descripción emergente del atributo en la pantalla de personaje muestra las bonificaciones de ese atributo para el héroe seleccionado. Si está activado, la lista reemplaza el texto del juego sobre añadir puntos, para que quepan las listas largas. Si está desactivado, el texto del juego aparece después de la lista. [Predeterminado: desactivado]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="Daño cuerpo a cuerpo" />

@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="Todos os heróis" />
 		<string id="SMR_TLYJ7wW" text="Tela de personagem" />
 		<string id="SMR_92o3MNh" text="Mostrar apenas os bônus na dica do atributo" />
-		<string id="SMR_acNspfT" text="A dica do atributo na tela de personagem lista os bônus desse atributo para o herói selecionado. Se ativado, a lista substitui o texto do jogo sobre adicionar pontos, para que listas longas caibam. Se desativado, o texto do jogo aparece depois da lista. [Padrão: ativado]" />
+		<string id="SMR_acNspfT" text="A dica do atributo na tela de personagem lista os bônus desse atributo para o herói selecionado. Se ativado, a lista substitui o texto do jogo sobre adicionar pontos, para que listas longas caibam. Se desativado, o texto do jogo aparece depois da lista. [Padrão: desativado]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="Dano corpo a corpo" />

@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="すべての英雄" />
 		<string id="SMR_TLYJ7wW" text="キャラクター画面" />
 		<string id="SMR_92o3MNh" text="能力値のツールチップにボーナスのみ表示" />
-		<string id="SMR_acNspfT" text="キャラクター画面の能力値のツールチップには、選択中の英雄が持つその能力値のボーナスが一覧表示されます。有効の場合、ポイントの追加に関するゲームの説明文をこの一覧に置き換えるため、長い一覧も収まります。無効の場合、ゲームの説明文が一覧の後に続きます。[デフォルト: 有効]" />
+		<string id="SMR_acNspfT" text="キャラクター画面の能力値のツールチップには、選択中の英雄が持つその能力値のボーナスが一覧表示されます。有効の場合、ポイントの追加に関するゲームの説明文をこの一覧に置き換えるため、長い一覧も収まります。無効の場合、ゲームの説明文が一覧の後に続きます。[デフォルト: 無効]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="近接ダメージ" />

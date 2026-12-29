@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="Alle Helden" />
 		<string id="SMR_TLYJ7wW" text="Charakterbildschirm" />
 		<string id="SMR_92o3MNh" text="Nur Boni im Attribut-Tooltip anzeigen" />
-		<string id="SMR_acNspfT" text="Der Attribut-Tooltip im Charakterbildschirm listet die Boni dieses Attributs für den gewählten Helden auf. Wenn aktiviert, ersetzt die Liste den Spieltext zum Vergeben von Punkten, damit auch lange Listen hineinpassen. Wenn deaktiviert, folgt der Spieltext auf die Liste. [Standard: aktiviert]" />
+		<string id="SMR_acNspfT" text="Der Attribut-Tooltip im Charakterbildschirm listet die Boni dieses Attributs für den gewählten Helden auf. Wenn aktiviert, ersetzt die Liste den Spieltext zum Vergeben von Punkten, damit auch lange Listen hineinpassen. Wenn deaktiviert, folgt der Spieltext auf die Liste. [Standard: deaktiviert]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="{NUMBER}%" />
 		<string id="SMR_nzDLhjM" text="Nahkampfschaden" />

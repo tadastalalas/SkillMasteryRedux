@@ -150,7 +150,7 @@ internal static class Texts
         public const string RecipientAllHeroes = "{=SMR_QSAHVDX}All Heroes";
         public const string GroupCharacterScreen = "{=SMR_TLYJ7wW}Character Screen";
         public const string ShowOnlyBonusesInAttributeTooltip = "{=SMR_92o3MNh}Show Only Bonuses in Attribute Tooltip";
-        public const string ShowOnlyBonusesInAttributeTooltipHint = "{=SMR_acNspfT}The attribute tooltip in the character screen lists that attribute's bonuses for the selected hero. If enabled, the list replaces the game's text about adding points, so long lists fit. If disabled, the game's text follows the list. [Default: enabled]";
+        public const string ShowOnlyBonusesInAttributeTooltipHint = "{=SMR_acNspfT}The attribute tooltip in the character screen lists that attribute's bonuses for the selected hero. If enabled, the list replaces the game's text about adding points, so long lists fit. If disabled, the game's text follows the list. [Default: disabled]";
         public const string AttributeBonusLine = "{=SMR_misH9Rh}{BONUS}: {VALUE}";
         public const string PercentValue = "{=SMR_bKP5HPk}{NUMBER}%";
 

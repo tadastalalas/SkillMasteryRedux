@@ -67,7 +67,7 @@
 		<string id="SMR_QSAHVDX" text="Tüm Kahramanlar" />
 		<string id="SMR_TLYJ7wW" text="Karakter Ekranı" />
 		<string id="SMR_92o3MNh" text="Nitelik İpucunda Yalnızca Bonusları Göster" />
-		<string id="SMR_acNspfT" text="Karakter ekranındaki nitelik ipucu, seçili kahraman için o niteliğin bonuslarını listeler. Açıksa liste, oyunun puan ekleme hakkındaki metninin yerini alır; böylece uzun listeler sığar. Kapalıysa oyunun metni listenin ardından gelir. [Varsayılan: açık]" />
+		<string id="SMR_acNspfT" text="Karakter ekranındaki nitelik ipucu, seçili kahraman için o niteliğin bonuslarını listeler. Açıksa liste, oyunun puan ekleme hakkındaki metninin yerini alır; böylece uzun listeler sığar. Kapalıysa oyunun metni listenin ardından gelir. [Varsayılan: kapalı]" />
 		<string id="SMR_misH9Rh" text="{BONUS}: {VALUE}" />
 		<string id="SMR_bKP5HPk" text="%{NUMBER}" />
 		<string id="SMR_nzDLhjM" text="Yakın Dövüş Hasarı" />
