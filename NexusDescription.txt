@@ -32,10 +32,9 @@
 [color=#6fa8dc]   Does it work without other mods or War Sails? [/color][color=#93c47d]Yes.[/color] It only needs Harmony and UIExtenderEx.
 [color=#6fa8dc]   Will it work with that other mod? [/color][color=#93c47d]Most likely yes.[/color] The bonuses are added on top of what other mods change. Only a mod that also [color=#e06666]changes how perks are chosen[/color] or [color=#e06666]gives bonuses for attributes[/color] can get in its way. If you see something strange with another mod, tell me.
 
-[color=#ffff00][size=4]What's new in v1.5.8.0 (since v1.5.7.3)[/size][/color]
-[color=#ffd966]   Updated for game version 1.5.8 (War Sails 1.3.8).[/color]
-[color=#93c47d]   Harmony 2.4.3 or newer is now required.[/color]
-[color=#ffd966]   Improved the Simplified Chinese translation: it now uses the game's own words. Thanks to Cartoonist57.[/color]
+[color=#ffff00][size=4]What's new in v1.5.8.1 (since v1.5.8.0)[/size][/color]
+[color=#ffd966]   The skill limit on the skill bar has a new look: an orange line with the skill level above it.[/color]
+[color=#93c47d]   The tooltip of the learning limit now only opens on the learning limit marker of the game, no longer over the whole skill bar.[/color]
 
 [color=#ffff00][size=4]Features[/size][/color]
 [color=#6fa8dc][size=3]Learn the perks you skipped[/size][/color]
@@ -60,7 +59,7 @@
 [color=#93c47d]   Point at an attribute in the character screen to see its bonuses for the selected hero.[/color]
 
 [color=#6fa8dc][size=3]Show Skill Limit on Skill Bar[/size][/color]
-[color=#ffd966]   The skill bar in the character screen marks the level from which a skill only learns at the minimum rate.[/color]
+[color=#ffd966]   An [/color][color=#F2A03D]orange line[/color][color=#ffd966] on the skill bar in the character screen marks the level from which a skill only learns at the minimum rate. The level stands above it.[/color]
 [color=#93c47d]   The tooltip of the learning limit shows this level, too.[/color]
 
 [color=#6fa8dc][size=3]Show Unspent Points in Hero List[/size][/color]
@@ -150,13 +149,13 @@ Want to translate or fix a translation? [color=#93c47d]You have the permission[/
 
 [color=#a4c2f4]General Credits:[/color]
    Thanks to [url=https://www.nexusmods.com/profile/Cartoonist57]Cartoonist57[/url] for the Simplified and Traditional Chinese translations.
-   Thanks to [url=https://www.nexusmods.com/profile/DaveYognaut01]DaveYognaut01[/url] for the original [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8280]Skill Mastery[/url] mod.
+   Thanks to [url=https://www.nexusmods.com/profile/DaveYognaut01]DaveYognaut01[/url] for the original [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/8280]Skill Mastery[/url] mod and for the permission to continue it.
    Thanks to [url=https://www.nexusmods.com/profile/Shadow32055]Shadow32055[/url] for the [url=https://www.nexusmods.com/mountandblade2bannerlord/mods/3434]Better Attributes[/url] mod, the base of the attribute bonuses ([url=https://github.com/Shadow32055/Bannerlord.BetterAttributes]source code[/url], AGPL-3.0).
    Thanks to [url=https://next.nexusmods.com/profile/LesserScholar]Lesser Scholar[/url], who made the extensive [url=https://www.youtube.com/watch?v=tOziMRXJ7tM&list=PLzebdAxJeltRwfJ8jzsNolgHkRvLjoCRC]Artisan Workshop Mod Tutorial[/url].
    Thanks to [url=https://next.nexusmods.com/profile/LitauenLitauen]LitauenLitauen[/url] for his priceless modding documentation at [url=http://bannerlordmodding.lt/]BannerlordModding.lt[/url].
    Thanks to the Mount & Blade Modding community and its [url=https://discord.gg/TGpNRpXGQq]Discord Channel[/url].
 
-[color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/SkillMasteryRedux]https://github.com/tadastalalas/SkillMasteryRedux[/url]
+[color=#a4c2f4]Source On GitHub: [/color][url=https://github.com/tadastalalas/SkillMasteryRedux]https://github.com/tadastalalas/SkillMasteryRedux[/url] (license: AGPL-3.0)
 [color=#a4c2f4]Issues, Suggestions & Other Miscellaneous: [/color][url=https://discord.gg/NwS7yQgxvu]https://discord.gg/NwS7yQgxvu[/url]
 [color=#a4c2f4]Comprehensive Bannerlord Modding Guide: [/color][url=https://www.nexusmods.com/mountandblade2bannerlord/mods/11354]Vanilla Plus Proper Modding Notes[/url]
 [color=#a4c2f4]Other Mods: [/color][url=https://www.nexusmods.com/profile/TadasTheLithuanian/mods]TadasTheLithuanian Nexus Profile[/url]

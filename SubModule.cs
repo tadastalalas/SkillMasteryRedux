@@ -6,7 +6,6 @@ using SkillMasteryRedux.Compat;
 using SkillMasteryRedux.Core;
 using SkillMasteryRedux.Diagnostics;
 using SkillMasteryRedux.Models;
-using SkillMasteryRedux.UI;
 using TaleWorlds.CampaignSystem;
 using TaleWorlds.Core;
 using TaleWorlds.MountAndBlade;
@@ -128,6 +127,5 @@ public class SubModule : MBSubModuleBase
     {
         base.OnGameEnd(game);
         MasteryRules.ResetCache();
-        SkillLimitBar.Reset();
     }
 }

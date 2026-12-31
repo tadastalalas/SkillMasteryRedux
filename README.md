@@ -23,4 +23,4 @@ dotnet build SkillMasteryRedux.csproj -c Release
 
 ## License
 
-The permissions of the original Skill Mastery mod, see [LICENSE.txt](_Module/LICENSE.txt). The attribute bonuses are under the [AGPL-3.0](_Module/LICENSE-BetterAttributes-AGPL-3.0.txt), like Better Attributes.
+The whole mod is under the [AGPL-3.0](_Module/LICENSE-AGPL-3.0.txt), with the permission of DaveYognaut01 for the parts from Skill Mastery. Credits: [LICENSE.txt](_Module/LICENSE.txt).
