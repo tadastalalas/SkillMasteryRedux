@@ -11,7 +11,7 @@ The ideas and the original code are by DaveYognaut01 ([Skill Mastery](https://ww
 
 ## Features
 
-All features, with their settings and source files, are listed in [FEATURES.md](FEATURES.md).
+All features are described on the [Nexus page](https://www.nexusmods.com/mountandblade2bannerlord/mods/14129).
 
 ## Building
 
